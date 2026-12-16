@@ -1,0 +1,21 @@
+<section class="detail-shell">
+  <a class="back-link" routerLink="/events">← All events</a>
+  @if (event(); as item) {
+    <article class="detail-card">
+      <img [src]="item.imageUrl" [alt]="item.title">
+      <div class="detail-copy">
+        <span class="category">{{ item.category }}</span>
+        <h1>{{ item.title }}</h1>
+        <p class="summary">{{ item.description }}</p>
+        <dl>
+          <div><dt>Date</dt><dd>{{ item.date | date:'fullDate' }}</dd></div>
+          <div><dt>Place</dt><dd>{{ item.place }}</dd></div>
+          <div><dt>Price</dt><dd>{{ item.price === 0 ? 'Free' : (item.price | currency:'USD') }}</dd></div>
+        </dl>
+        <a class="back-button" routerLink="/events">Back to the event list</a>
+      </div>
+    </article>
+  } @else {
+    <div class="missing-event"><span>?</span><h1>We couldn’t find that event</h1><p>It may have been removed, or the link may be incorrect.</p><a class="back-button" routerLink="/events">Browse all events</a></div>
+  }
+</section>

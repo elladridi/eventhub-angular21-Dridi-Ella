@@ -1,59 +1,58 @@
-# MiniProject
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+EventHub is a small, client-side event catalog for a student association. Browse campus workshops, talks, sports and meetups, filter or search the list, save favorites, and open an event detail page. The sample event data and artwork are stored in the project; the app does not use an API, database, or authentication. The project/package name is `eventhub-ella-dridi`.
 
-## Development server
+## Versions
 
-To start a local development server, run:
+- Angular framework: 21.2.27
+- Angular CLI / build: 21.2.33
+- TypeScript: 5.9.x
+- Node.js: use an Angular 21 compatible LTS release
+- npm: 11.x
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Install and run
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open `http://localhost:4200/`. The empty URL redirects to `/events`.
+
+To create a production build:
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
+## Component structure
 
-To build the project run:
+- `NavBar`: site identity and active links to Events and About.
+- `Events`: event catalog, search, category filter, favorites Signal, and favorites count.
+- `EventCard`: event summary with date/currency/uppercase pipes, details link, and favorite action. It receives data through `input()` and notifies the parent through `output()`.
+- `EventDetail`: reads the parameterized route ID through router input binding and displays the matching event or a missing-event message.
+- `About`: short project presentation, lazy-loaded with `loadComponent()`.
+- `NotFound`: fallback page for unknown URLs.
 
-```bash
-ng build
-```
+The `Events` component defines the event data in `src/app/events/events.ts`; the `EventItem` interface is in `src/app/event.model.ts`. Local SVG illustrations are in `public/images/`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Features
 
-## Running unit tests
+- Standalone Angular components and routing.
+- Six sample events in four categories, including three free events.
+- Signal-based category filter, search, favorites list, and computed event list.
+- `@for` with `track`, `@empty`, and `@if/@else` template control flow.
+- Responsive event cards and navigation.
+- `/events`, `/events/:id`, lazy `/about`, unknown-route page, and redirect from `/`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Screenshots
 
-```bash
-ng test
-```
+Before submission, capture 2–4 screenshots of the running app and save them in `docs/screenshots/`. Include the event catalog, a filtered list, and one detail or About page. Then embed each file here with Markdown image links.
 
-## Running end-to-end tests
+## Manual checks
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Visit `/events`, filter each category, and search for a term with no matches.
+2. Save and remove a favorite; check that the button and saved count update.
+3. Open an event detail, then try `/events/999` for the missing-event message.
+4. Use the navigation links and visit an unknown URL such as `/anything`.
+5. Open DevTools Network, clear the request list, and navigate to `/about` to see its lazy-loaded chunk.
