@@ -47,7 +47,10 @@ The `Events` component defines the event data in `src/app/events/events.ts`; the
 
 ## Screenshots
 
-Before submission, capture 2–4 screenshots of the running app and save them in `docs/screenshots/`. Include the event catalog, a filtered list, and one detail or About page. Then embed each file here with Markdown image links.
+![Event catalog](docs/screenshots/catalog.png)
+![Workshop category filter](docs/screenshots/workshop-filter.png)
+![Event details](docs/screenshots/details.png)
+![About page](docs/screenshots/about.png)
 
 ## Manual checks
 
